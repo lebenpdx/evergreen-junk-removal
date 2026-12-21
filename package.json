@@ -1,0 +1,14 @@
+{
+  "name": "evergreen-junk-removal",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A readable, buildless HTML, CSS, and JavaScript website for a local junk removal company.",
+  "scripts": {
+    "dev": "node scripts/serve.mjs",
+    "start": "node scripts/serve.mjs",
+    "check": "node --check dist/script.js && node --check scripts/serve.mjs"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
