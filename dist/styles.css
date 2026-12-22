@@ -319,6 +319,36 @@ h1 > span {
   flex-wrap: wrap;
   gap: 25px;
 }
+.contact-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+  margin-top: 15px;
+}
+.contact-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 44px;
+  font-size: 0.875rem;
+  font-weight: 650;
+}
+.contact-link .icon {
+  width: 18px;
+  height: 18px;
+}
+[data-contact][aria-disabled='true'] {
+  color: var(--muted);
+  cursor: default;
+}
+.contact-pending {
+  color: var(--muted);
+  font-size: 0.75rem;
+}
+.contact-pending[hidden] {
+  display: none;
+}
 .hero-note {
   display: flex;
   align-items: center;
@@ -384,7 +414,7 @@ h1 > span {
   border-radius: 3px;
   color: var(--white);
   background: rgba(15, 42, 27, 0.86);
-  font-size: 0.6rem;
+  font-size: 0.75rem;
   font-weight: 650;
   letter-spacing: 0.06em;
 }
@@ -472,7 +502,7 @@ h1 > span {
 }
 .service-grid {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(3, 1fr);
   gap: 18px;
 }
 .service-card {
@@ -549,8 +579,39 @@ h1 > span {
   text-decoration: underline;
   text-underline-offset: 3px;
 }
+.additional-services {
+  margin-top: 28px;
+  padding-top: 25px;
+  border-top: 1px solid var(--line);
+}
+.additional-services h3 {
+  margin-bottom: 16px;
+  font-size: 1rem;
+}
+.additional-service-links {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+}
+.additional-service-links button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 50px;
+  padding: 12px 16px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--paper);
+  font-size: 0.875rem;
+  text-align: left;
+}
+.additional-service-links button:hover {
+  border-color: #93ab75;
+  background: var(--sage);
+}
 
-/* 5. How it works and environmental approach */
+/* 5. How it works, before/after gallery, and service areas */
 .how-section {
   padding-block: 85px;
   background: var(--sage);
@@ -626,77 +687,96 @@ h1 > span {
   color: var(--muted);
   font-size: 0.9rem;
 }
-.approach-grid {
+.gallery-grid {
   display: grid;
-  grid-template-columns: 0.9fr 1.1fr;
-  align-items: center;
-  gap: 95px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 28px;
 }
-.approach-grid > div:last-child > p:not(.eyebrow) {
-  max-width: 515px;
-  color: var(--muted);
-  font-size: 0.95rem;
+.gallery-project h3 {
+  margin-bottom: 18px;
+  font-size: 1.1rem;
 }
-.approach-art {
+.photo-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+.photo-pair figure {
   position: relative;
-  display: grid;
-  place-items: center;
-  min-height: 300px;
+  min-width: 0;
+  margin: 0;
   overflow: hidden;
-  border-radius: 50% 50% 12px 12px;
-  background: #f2f5ea;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
 }
-.art-orbit {
-  position: absolute;
-  width: 240px;
-  height: 240px;
-  border: 1px solid #cedab8;
-  border-radius: 50%;
+.photo-pair img,
+.photo-placeholder {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
 }
-.orbit-one {
-  transform: rotate(-35deg) scaleX(1.4) scaleY(0.7);
-}
-.orbit-two {
-  transform: rotate(35deg) scaleX(1.4) scaleY(0.7);
-}
-.art-leaf {
-  width: 120px;
-  height: 120px;
-  color: #517535;
-  stroke-width: 1;
-  transform: rotate(-12deg);
-}
-.art-label {
-  position: absolute;
-  padding: 8px 15px;
-  border: 1px solid #d1ddbf;
-  border-radius: 30px;
-  background: var(--white);
-  font-size: 0.7rem;
-  font-weight: 550;
-}
-.label-one {
-  top: 48px;
-  left: 30px;
-  transform: rotate(-7deg);
-}
-.label-two {
-  right: 17px;
-  bottom: 35px;
-  transform: rotate(5deg);
-}
-.approach-grid .approach-note {
+.photo-placeholder {
   display: flex;
+  flex-direction: column;
   align-items: center;
-  gap: 10px;
-  margin-top: 25px;
-  margin-bottom: 0;
-  color: var(--forest) !important;
+  justify-content: center;
+  min-height: 220px;
+  gap: 18px;
+  padding: 26px 18px;
+  color: var(--muted);
+  background: #f2f3ef;
+  text-align: center;
+}
+.photo-placeholder-after {
+  background: var(--sage);
+}
+.photo-placeholder .icon {
+  width: 42px;
+  height: 42px;
+  color: #809472;
+}
+.photo-placeholder span {
+  max-width: 150px;
+  font-size: 0.875rem;
+}
+.photo-pair figcaption {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  padding: 4px 12px;
+  border-radius: 4px;
+  color: var(--white);
+  background: var(--forest);
+  font-size: 0.875rem;
   font-weight: 650;
 }
-.approach-note .icon {
-  width: 20px;
-  height: 24px;
+.area-section {
+  padding-block: 75px;
+  background: var(--sage);
+}
+.area-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 85px;
+}
+.area-grid p:not(.eyebrow) {
+  max-width: 460px;
+  color: var(--muted);
+}
+.area-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.area-list li {
+  padding: 13px 17px;
+  border: 1px solid #d3ddcb;
+  border-radius: 6px;
+  font-size: 1rem;
 }
 
 /* 6. Quote form */
@@ -951,6 +1031,9 @@ select {
   color: var(--white);
   text-decoration: underline;
 }
+.mobile-contact-bar {
+  display: none;
+}
 
 /* 8. Responsive layouts */
 @media (min-width: 1600px) {
@@ -1007,7 +1090,7 @@ select {
     font-size: 0.875rem;
   }
   .how-grid,
-  .approach-grid,
+  .area-grid,
   .quote-grid,
   .faq-grid {
     gap: 50px;
@@ -1145,7 +1228,7 @@ select {
     right: 13px;
     bottom: 14px;
     padding: 8px;
-    font-size: 0.5rem;
+    font-size: 0.75rem;
   }
   .hero-note {
     font-size: 0.7rem;
@@ -1201,7 +1284,7 @@ select {
     font-size: 0.875rem;
   }
   .how-grid,
-  .approach-grid,
+  .area-grid,
   .quote-grid,
   .faq-grid {
     gap: 32px;
@@ -1219,19 +1302,60 @@ select {
   .steps p {
     font-size: 0.84rem;
   }
-  .approach-art {
-    min-height: 310px;
+  .additional-service-links {
+    grid-template-columns: repeat(2, 1fr);
   }
-  .art-label {
-    padding: 7px 10px;
-    font-size: 0.6rem;
+  .gallery-grid {
+    grid-template-columns: 1fr;
+    gap: 30px;
   }
-  .label-one {
-    left: 10px;
+  .photo-pair img,
+  .photo-placeholder {
+    aspect-ratio: 4 / 3;
   }
-  .label-two {
-    right: 8px;
-    bottom: 42px;
+  .area-grid {
+    grid-template-columns: 1fr;
+  }
+  body {
+    padding-bottom: calc(70px + env(safe-area-inset-bottom));
+  }
+  html {
+    scroll-padding-bottom: 90px;
+  }
+  .mobile-contact-bar {
+    position: fixed;
+    z-index: 11;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    display: grid;
+    grid-template-columns: 1.2fr 1fr 1fr;
+    gap: 10px;
+    min-height: 70px;
+    padding: 10px 20px calc(10px + env(safe-area-inset-bottom));
+    border-top: 1px solid var(--line);
+    background: var(--white);
+    box-shadow: 0 -4px 18px #183f2c0a;
+  }
+  .mobile-contact-bar a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    min-height: 46px;
+    border: 1px solid var(--line);
+    border-radius: 5px;
+    font-size: 0.875rem;
+    font-weight: 650;
+  }
+  .mobile-contact-bar .icon {
+    width: 18px;
+    height: 18px;
+  }
+  .mobile-contact-bar .mobile-quote {
+    border-color: var(--forest);
+    color: var(--white);
+    background: var(--forest);
   }
   .quote-grid {
     grid-template-columns: 1fr;
@@ -1333,7 +1457,7 @@ select {
   .photo-caption {
     left: 17px;
     right: auto;
-    font-size: 0.52rem;
+    font-size: 0.75rem;
   }
   .hero-bottom {
     gap: 8px;
@@ -1434,24 +1558,16 @@ select {
     max-width: none;
     font-size: 0.9rem;
   }
-  .approach-grid {
-    grid-template-columns: 1fr;
-    gap: 35px;
+  .area-section {
+    padding-block: 58px;
   }
-  .approach-art {
-    min-height: 260px;
-    margin-inline: 10px;
+  .area-list li {
+    padding: 12px;
+    font-size: 0.9375rem;
   }
-  .label-one {
-    left: 20px;
-    top: 35px;
-  }
-  .label-two {
-    right: 18px;
-    bottom: 27px;
-  }
-  .art-label {
-    font-size: 0.68rem;
+  .photo-caption {
+    right: 14px;
+    font-size: 0.65rem;
   }
   .quote-section {
     padding-block: 58px;
@@ -1495,6 +1611,25 @@ select {
     flex-direction: column;
     align-items: flex-start;
     font-size: 0.67rem;
+  }
+}
+
+@media (max-width: 390px) {
+  .service-grid {
+    grid-template-columns: 1fr;
+  }
+  .contact-actions {
+    gap: 4px 18px;
+  }
+  .contact-pending {
+    flex-basis: 100%;
+  }
+  .mobile-contact-bar {
+    gap: 7px;
+    padding-inline: 12px;
+  }
+  .photo-placeholder {
+    padding: 50px 12px 20px;
   }
 }
 

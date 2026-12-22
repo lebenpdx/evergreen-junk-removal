@@ -1,8 +1,8 @@
-# Evergreen Junk Removal
+# Evergreen Junk Removal LLC
 
 A complete, responsive website mockup for a local junk removal company. The site uses **plain HTML, CSS, and JavaScript** with local assets. No framework, package installation, build step, external fonts, or CDN is required.
 
-“Evergreen Junk Removal” is sample branding. The company information, services, and environmental approach are illustrative content to customize for the real business. There are no invented customer reviews or ratings.
+The business name, ten services, and service areas come from the business details supplied for this project. The tree wordmark and generated hero photograph are temporary until the real logo and pictures arrive. See `docs/business-details.md` for the supplied information and remaining contact details.
 
 ## Open the website
 
@@ -31,13 +31,15 @@ evergreen-junk-removal/
 │   ├── index.html              # Content, sections, form, and inline SVG icons
 │   ├── styles.css              # Brand colors, layout, and responsive styles
 │   ├── script.js               # Menu, service selection, and demo form
+│   ├── site-config.js          # Public business phone setting
 │   └── assets/
 │       ├── evergreen-truck.jpg # Locally stored hero photo
 │       └── favicon.svg         # Editable browser icon
 ├── scripts/
 │   └── serve.mjs               # Optional dependency-free development server
 ├── docs/
-│   └── image-source.md         # Generated image provenance and prompt
+│   ├── image-source.md         # Generated image provenance and prompt
+│   └── business-details.md     # Supplied business information and pending assets
 ├── .openai/
 │   └── hosting.json            # Sites preview deployment configuration
 ├── .gitignore
@@ -62,6 +64,9 @@ evergreen-junk-removal/
 | Hero photograph                     | Replace `dist/assets/evergreen-truck.jpg`; update its `alt`, `width`, and `height` in `index.html` when appropriate |
 | Browser icon                        | `dist/assets/favicon.svg`                                                                                           |
 | Button and form behavior            | The commented handlers in `dist/script.js`                                                                          |
+| Call and text number                | `dist/site-config.js`: `window.EVERGREEN_CONTACT.phone`                                                             |
+| Service cities                      | `dist/index.html`: the `#service-areas` section                                                                     |
+| Before-and-after photos             | `dist/index.html`: the `#gallery` section                                                                           |
 
 For example, update these variables to change the main palette everywhere:
 
@@ -84,6 +89,31 @@ To add a service, copy a `.service-card` in `index.html`, edit its content, and 
 - Browser validation for required fields, email format, and US ZIP codes.
 - A sample request preview that uses text rather than inserting user input as HTML.
 - Reduced-motion support, visible keyboard focus, and a skip-to-content link.
+- Desktop call/text shortcuts and a fixed mobile bar for free quotes, calls, and texts.
+- Paired before/after gallery slots, labeled as coming soon until real photos are supplied.
+
+## Add the phone number, logo, and project photos
+
+Set `phone` in `dist/site-config.js` to the real business number including country code. The JavaScript creates `tel:` and `sms:` links for every contact shortcut. Until a valid number is entered, the call/text links stay disabled and the page says the phone details are coming soon. No placeholder number is dialed.
+
+Replace the temporary tree wordmark in both `.brand` links with the supplied logo when available. Give the image meaningful alternative text such as `Evergreen Junk Removal LLC`.
+
+For each real before/after pair, replace the two `.photo-placeholder` elements in `#gallery` with local images, keeping each `figure` and its `figcaption`. For example:
+
+```html
+<figure>
+  <img
+    src="assets/garage-before.jpg"
+    alt="Garage before the cleanout"
+    width="1200"
+    height="900"
+    loading="lazy"
+  />
+  <figcaption>Before</figcaption>
+</figure>
+```
+
+Use the matching after photo in the adjacent figure. Update each project heading and the “Project photos coming soon” text after the photos have been added. Copy a `.gallery-project` article to add more pairs. The gallery contains no fabricated job photographs.
 
 ## Connect real quote requests
 
@@ -95,7 +125,7 @@ To receive real leads:
 2. Replace the submit handler in `dist/script.js` with a request to that endpoint, or use the provider’s recommended native form setup.
 3. Implement server-side validation, appropriate spam protection, and genuine success/error handling.
 4. Update the form’s button and demo messages only after the real integration works.
-5. Add the business’s actual contact details, service area, policies, and privacy information.
+5. Add the business’s quote delivery destination and appropriate privacy information.
 
 Keep credentials on the server or in the provider’s configuration. Any code or key shipped in this static website is visible to visitors.
 

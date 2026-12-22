@@ -1,5 +1,23 @@
 /* Evergreen interactions — plain JavaScript, no packages or build step. */
 
+// Contact shortcuts: one public phone setting powers both desktop and mobile links.
+const businessPhone = String(window.EVERGREEN_CONTACT?.phone || '').trim();
+const phoneDigits = businessPhone.replace(/\D/g, '');
+const hasBusinessPhone =
+  /^\+?[\d\s().-]+$/.test(businessPhone) && phoneDigits.length >= 10 && phoneDigits.length <= 15;
+
+if (hasBusinessPhone) {
+  const phoneNumber = `${businessPhone.startsWith('+') ? '+' : ''}${phoneDigits}`;
+  document.querySelectorAll('[data-contact]').forEach((link) => {
+    link.href = `${link.dataset.contact === 'call' ? 'tel' : 'sms'}:${phoneNumber}`;
+    link.removeAttribute('aria-disabled');
+    link.removeAttribute('tabindex');
+  });
+  document.querySelectorAll('[data-contact-pending]').forEach((note) => {
+    note.hidden = true;
+  });
+}
+
 // Mobile navigation: keep the button, visible menu, and screen-reader label in sync.
 const menuButton = document.querySelector('.menu-toggle');
 const navigation = document.querySelector('#main-navigation');

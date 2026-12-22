@@ -6,7 +6,7 @@
   "scripts": {
     "dev": "node scripts/serve.mjs",
     "start": "node scripts/serve.mjs",
-    "check": "node --check dist/script.js && node --check scripts/serve.mjs"
+    "check": "node --check dist/site-config.js && node --check dist/script.js && node --check scripts/serve.mjs"
   },
   "engines": {
     "node": ">=18"
