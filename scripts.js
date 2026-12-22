@@ -1,7 +1,6 @@
-/* Evergreen interactions — plain JavaScript, no packages or build step. */
+const businessPhone = '';
 
-// Contact shortcuts: one public phone setting powers both desktop and mobile links.
-const businessPhone = String(window.EVERGREEN_CONTACT?.phone || '').trim();
+// Contact shortcuts: this number powers both desktop and mobile links.
 const phoneDigits = businessPhone.replace(/\D/g, '');
 const hasBusinessPhone =
   /^\+?[\d\s().-]+$/.test(businessPhone) && phoneDigits.length >= 10 && phoneDigits.length <= 15;
@@ -18,16 +17,13 @@ if (hasBusinessPhone) {
   });
 }
 
-// Mobile navigation: keep the button, visible menu, and screen-reader label in sync.
+// Mobile navigation: CSS reads aria-expanded to show or hide the menu.
 const menuButton = document.querySelector('.menu-toggle');
 const navigation = document.querySelector('#main-navigation');
 
 function setMenuOpen(isOpen) {
   menuButton.setAttribute('aria-expanded', String(isOpen));
-  menuButton.querySelector('.sr-only').textContent = isOpen
-    ? 'Close navigation'
-    : 'Open navigation';
-  navigation.classList.toggle('is-open', isOpen);
+  menuButton.setAttribute('aria-label', `${isOpen ? 'Close' : 'Open'} navigation`);
 }
 
 menuButton.addEventListener('click', () => {
@@ -53,36 +49,18 @@ window.matchMedia('(min-width: 801px)').addEventListener('change', (event) => {
   if (event.matches) setMenuOpen(false);
 });
 
-// Service cards preselect the matching service in the quote form.
-const serviceSelect = document.querySelector('#service');
-const quoteSection = document.querySelector('#quote');
+// The form validates entries and displays a preview without sending or saving data.
 const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-
-document.querySelectorAll('[data-service]').forEach((button) => {
-  button.addEventListener('click', () => {
-    serviceSelect.value = button.dataset.service;
-    clearFormPreview();
-    quoteSection.scrollIntoView({
-      behavior: prefersReducedMotion.matches ? 'instant' : 'smooth',
-      block: 'start',
-    });
-    // Keep keyboard users oriented without a second automatic scroll.
-    serviceSelect.focus({ preventScroll: true });
-  });
-});
-
-// Demo form: validate in the browser and show a preview, without sending or saving data.
-// To accept real leads, replace this handler with your chosen form service endpoint.
-// Do not put API keys or other private credentials in a static JavaScript file.
 const quoteForm = document.querySelector('#quote-form');
 const formResult = document.querySelector('#form-result');
+const formSummary = document.querySelector('[data-quote-summary]');
 
 // The HTML button starts disabled so the demo cannot submit when JavaScript is off.
 quoteForm.querySelector('.form-submit').disabled = false;
 
 function clearFormPreview() {
   formResult.hidden = true;
-  formResult.replaceChildren();
+  formSummary.textContent = '';
 }
 
 quoteForm.addEventListener('input', clearFormPreview);
@@ -104,18 +82,8 @@ quoteForm.addEventListener('submit', (event) => {
     return;
   }
 
-  const heading = document.createElement('strong');
-  heading.textContent = 'Your sample request is ready.';
-
-  const summary = document.createElement('p');
   // textContent treats user-entered text as text, so it never becomes HTML.
-  summary.textContent = `${name}: ${formData.get('service')} in ZIP code ${formData.get('zip')}.`;
-
-  const notice = document.createElement('p');
-  notice.textContent =
-    'This is a preview only. No request was sent, no pickup was booked, and your details have not been saved.';
-
-  formResult.replaceChildren(heading, summary, notice);
+  formSummary.textContent = `${name}: ${formData.get('service')} in ZIP code ${formData.get('zip')}.`;
   formResult.hidden = false;
   formResult.focus({ preventScroll: true });
   formResult.scrollIntoView({
@@ -124,5 +92,36 @@ quoteForm.addEventListener('submit', (event) => {
   });
 });
 
-// Keep the footer date current.
+// Continuous photo strip: CSS handles motion; hidden copies fill the loop.
+const photoReel = document.querySelector('.photo-reel');
+
+if (photoReel) {
+  const track = photoReel.querySelector('.reel-track');
+  const originalGroup = photoReel.querySelector('.reel-group');
+
+  function preparePhotoLoop() {
+    track.querySelectorAll('[aria-hidden]').forEach((copy) => copy.remove());
+    const distance = originalGroup.getBoundingClientRect().width;
+    if (!distance) return;
+
+    // Copies fill the viewport, including on wide screens.
+    const copiesNeeded = Math.ceil(photoReel.clientWidth / distance);
+    for (let index = 0; index < copiesNeeded; index += 1) {
+      const copy = originalGroup.cloneNode(true);
+      copy.setAttribute('aria-hidden', 'true');
+      copy.inert = true;
+      track.append(copy);
+    }
+
+    track.style.setProperty('--reel-distance', `${distance}px`);
+    photoReel.classList.add('is-looping');
+  }
+
+  // The observer updates the loop when the layout or photo count changes.
+  const reelResizeObserver = new ResizeObserver(preparePhotoLoop);
+  reelResizeObserver.observe(photoReel);
+  reelResizeObserver.observe(originalGroup);
+}
+
+// The footer displays the current year.
 document.querySelector('#year').textContent = new Date().getFullYear();
